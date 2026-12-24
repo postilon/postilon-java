@@ -1,0 +1,23 @@
+# CI for the public repository github.com/postilon/postilon-java, which is this folder.
+# (In Postilon's monorepo this file is not at the root, so GitHub ignores it there.)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ["11", "25"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - run: ./test.sh
+      - run: mvn --batch-mode --no-transfer-progress package
