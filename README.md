@@ -12,11 +12,11 @@ Maven:
 <dependency>
   <groupId>com.postilon</groupId>
   <artifactId>postilon</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.postilon:postilon:1.0.0")`.
+Gradle: `implementation("com.postilon:postilon:1.1.0")`.
 
 ## Send an email
 
@@ -141,12 +141,12 @@ Answer with a `2xx` within 8 seconds and do slow work afterwards. Events can arr
 
 | Resource | Methods |
 | --- | --- |
-| `emails()` | `send(params, idempotencyKey)`, `sendBatch(params, idempotencyKey, batchValidation)`, `get(emailId)`, `list(params)`, `listEvents(params)` (the events of all emails, for a warehouse), `update(emailId, params)`, `cancel(emailId)`, `check(params)`, `validate(email)` and `validateBatch(emails)` (whether an address can receive mail; 40 credits each), `share(emailId)` (a link that shows the email for 48 hours), `exportCsv(params)` |
+| `emails()` | `send(params, idempotencyKey)`, `sendBatch(params, idempotencyKey, batchValidation)`, `get(emailId)`, `list(params)`, `listEvents(params)` (the events of all emails, for a warehouse), `update(emailId, params)`, `cancel(emailId)`, `resend(emailId, params, idempotencyKey)` ([send an email again](https://postilon.com/docs/sending#send-an-email-again)), `check(params)`, `validate(email)` and `validateBatch(emails)` (whether an address can receive mail; 40 credits each), `share(emailId)` (a link that shows the email for 48 hours), `exportCsv(params)` |
 | `domains()` | `create(params)`, `list(params)`, `get(domainId)`, `verify(domainId)`, `getConnectLink(domainId)`, `getZoneFile(domainId)`, `getDmarcReport(domainId, params)`, `update(domainId, params)`, `delete(domainId)`, `getTracking(domainId)`, `setTracking(domainId, params)`, `verifyTracking(domainId)`, `deleteTracking(domainId)` |
 | `templates()` | `create(params)`, `list(params)`, `get(templateId)`, `update(templateId, params)`, `publish(templateId)`, `duplicate(templateId)`, `listVersions(templateId, params)`, `getVersion(templateId, version)`, `restoreVersion(templateId, version)`, `createEditorSession(templateId, params)` and `deleteEditorSession(templateId, sessionId)` (your customer edits the template inside your product), `delete(templateId)` |
 | `files()` | `upload(params)`, `list(params)`, `delete(fileId)` |
-| `suppressions()` | `list(params)`, `create(params)`, `delete(suppressionId)` |
-| `webhooks()` | `create(params)`, `list(params)`, `get(webhookId)`, `update(webhookId, params)`, `delete(webhookId)`, `test(webhookId)`, `listEventTypes()`, `listDeliveries(params)`, `replayDelivery(deliveryId)`, `verifySignature(rawBody, header, secret)` |
+| `suppressions()` | `list(params)`, `create(params)`, `importCsv(csv, params)` and `exportCsv()` ([a list as CSV](https://postilon.com/docs/suppressions#import-and-export-a-list)), `delete(suppressionId)` |
+| `webhooks()` | `create(params)`, `list(params)`, `get(webhookId)`, `update(webhookId, params)`, `delete(webhookId)`, `test(webhookId)`, `listEventTypes()`, `listDeliveries(params)`, `replayDelivery(deliveryId)`, `replayFailed(webhookId)`, `rotateSecret(webhookId, params)` ([change the signing secret](https://postilon.com/docs/webhooks#change-the-secret)), `verifySignature(rawBody, header, secret)` |
 | `inbound()` | `list(params)`, `get(inboundId)`, `attachment(inboundId, index)`, `raw(inboundId)`, `forward(inboundId, params, idempotencyKey)` |
 | `forwardingRules()` | `create(params)`, `list()`, `get(ruleId)`, `update(ruleId, params)`, `delete(ruleId)` |
 | `streams()` | `list()`, `create(params)`, `get(name)`, `update(name, params)`, `delete(name)` |

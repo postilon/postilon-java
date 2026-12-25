@@ -1,7 +1,9 @@
 package com.postilon;
 
+import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.UUID;
 
 /** What the resources share. */
 abstract class Resource {
@@ -25,6 +27,25 @@ abstract class Resource {
 
   JsonObject call(String verb, String path, Map<String, ?> body, String idempotencyKey) {
     return client.json(verb, path, body, idempotencyKey);
+  }
+
+  /** Posts a CSV as a file, with {@code params} as the form's other fields; those that are not text are sent as JSON. */
+  JsonObject importCsv(String path, String filename, byte[] csv, Map<String, ?> params) {
+    String boundary = "postilon-" + UUID.randomUUID();
+    StringBuilder form = new StringBuilder();
+    params.forEach((name, value) -> {
+      if (value != null) {
+        form.append("--").append(boundary).append("\r\nContent-Disposition: form-data; name=\"").append(name).append("\"\r\n\r\n")
+            .append(value instanceof String ? value : Json.write(value)).append("\r\n");
+      }
+    });
+    form.append("--").append(boundary).append("\r\nContent-Disposition: form-data; name=\"file\"; filename=\"").append(filename)
+        .append("\"\r\nContent-Type: text/csv\r\n\r\n");
+    ByteArrayOutputStream body = new ByteArrayOutputStream();
+    body.writeBytes(form.toString().getBytes(StandardCharsets.UTF_8));
+    body.writeBytes(csv);
+    body.writeBytes(("\r\n--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
+    return client.upload(path, body.toByteArray(), "multipart/form-data; boundary=" + boundary);
   }
 
   static String text(byte[] bytes) {

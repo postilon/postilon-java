@@ -140,6 +140,7 @@ public final class Checks {
     request("GET", "/v1/suppressions?offset=100", null, (c, p) -> c.suppressions().list(map("offset", 100)));
     request("POST", "/v1/suppressions", map("email_address", "jane@example.com"), (c, p) -> c.suppressions().create(p));
     request("POST", "/v1/suppressions", map("email_address", "jane@example.com", "reason", "unsubscribe", "stream", "newsletter"), (c, p) -> c.suppressions().create(p));
+    request("GET", "/v1/suppressions?q=%40acme.com", null, (c, p) -> c.suppressions().list(map("q", "@acme.com")));
     request("DELETE", "/v1/suppressions/sup_1", null, (c, p) -> c.suppressions().delete("sup_1"));
     request("POST", "/v1/webhooks", map("url", "https://acme.com/hook", "subscribed_events", List.of("inbox.email.received", "*")), (c, p) -> c.webhooks().create(p));
     request("POST", "/v1/webhooks", map("url", "https://acme.com/hook", "subscribed_events", List.of("email.bounced")), (c, p) -> c.webhooks().create(p));
@@ -150,6 +151,11 @@ public final class Checks {
     request("POST", "/v1/webhooks/wh_1/test", null, (c, p) -> c.webhooks().test("wh_1"));
     request("GET", "/v1/webhooks/events", null, (c, p) -> c.webhooks().listEventTypes());
     request("GET", "/v1/webhooks/deliveries?webhook_id=wh_1", null, (c, p) -> c.webhooks().listDeliveries(map("webhook_id", "wh_1")));
+    request("POST", "/v1/webhooks/wh_1/replay-failed", null, (c, p) -> c.webhooks().replayFailed("wh_1"));
+    request("POST", "/v1/webhooks/wh_1/rotate-secret", null, (c, p) -> c.webhooks().rotateSecret("wh_1"));
+    request("POST", "/v1/webhooks/wh_1/rotate-secret", map("keep_old_hours", 0), (c, p) -> c.webhooks().rotateSecret("wh_1", p));
+    request("POST", "/v1/emails/msg_1/resend", null, (c, p) -> c.emails().resend("msg_1"));
+    request("POST", "/v1/emails/msg_1/resend", map("to", "jane@example.com"), (c, p) -> c.emails().resend("msg_1", p));
     request("POST", "/v1/webhooks/deliveries/whd_1/replay", null, (c, p) -> c.webhooks().replayDelivery("whd_1"));
     request("GET", "/v1/streams", null, (c, p) -> c.streams().list());
     request("POST", "/v1/streams", map("name", "receipts", "description", "Order receipts"), (c, p) -> c.streams().create(p));
@@ -386,6 +392,8 @@ public final class Checks {
     equal(csv, client.emails().exportCsv());
     equal(csv, client.contacts().exportCsv());
     equal("/v1/contacts/export.csv", last().path);
+    equal(csv, client.suppressions().exportCsv());
+    equal("/v1/suppressions/export.csv", last().path);
     equal(csv, client.domains().getZoneFile("dom_1"));
     equal("/v1/domains/dom_1/zone-file", last().path);
 
@@ -414,6 +422,11 @@ public final class Checks {
 
     client.contacts().importCsv(new byte[] {'a'});
     equal(false, last().text().contains("column_map"));
+
+    client.suppressions().importCsv(new byte[] {'a'}, map("reason", "hard_bounce"));
+    equal("POST /v1/suppressions/import", last().verb + " " + last().path);
+    equal(true, last().text().contains("name=\"reason\"\r\n\r\nhard_bounce\r\n"));
+    equal(true, last().text().contains("filename=\"suppressions.csv\"\r\nContent-Type: text/csv\r\n\r\na\r\n"));
   }
 
   static void testTheKeyIsRequiredAndHidden() {

@@ -1,9 +1,6 @@
 package com.postilon;
 
-import java.io.ByteArrayOutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.Map;
-import java.util.UUID;
 
 /**
  * The people broadcasts go to
@@ -105,21 +102,7 @@ public final class Contacts extends Resource {
    * {@code topics}, such as {@code Map.of("segments", List.of(Map.of("id", "seg_…")))}.
    */
   public JsonObject importCsv(byte[] csv, Map<String, ?> params) {
-    String boundary = "postilon-" + UUID.randomUUID();
-    StringBuilder form = new StringBuilder();
-    params.forEach((name, value) -> {
-      if (value != null) {
-        form.append("--").append(boundary).append("\r\nContent-Disposition: form-data; name=\"").append(name).append("\"\r\n\r\n")
-            .append(value instanceof String ? value : Json.write(value)).append("\r\n");
-      }
-    });
-    form.append("--").append(boundary)
-        .append("\r\nContent-Disposition: form-data; name=\"file\"; filename=\"contacts.csv\"\r\nContent-Type: text/csv\r\n\r\n");
-    ByteArrayOutputStream body = new ByteArrayOutputStream();
-    body.writeBytes(form.toString().getBytes(StandardCharsets.UTF_8));
-    body.writeBytes(csv);
-    body.writeBytes(("\r\n--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
-    return client.upload("/v1/contacts/imports", body.toByteArray(), "multipart/form-data; boundary=" + boundary);
+    return importCsv("/v1/contacts/imports", "contacts.csv", csv, params);
   }
 
   /** Recent imports. */

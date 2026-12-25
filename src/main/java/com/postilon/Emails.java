@@ -102,6 +102,26 @@ public final class Emails extends Resource {
     return call("POST", "/v1/emails/" + id(emailId) + "/cancel", null);
   }
 
+  /** Like {@link #resend(String, Map, String)}, to the same people. */
+  public JsonObject resend(String emailId) {
+    return resend(emailId, null, null);
+  }
+
+  /** Like {@link #resend(String, Map, String)}, without an idempotency key. */
+  public JsonObject resend(String emailId, Map<String, ?> params) {
+    return resend(emailId, params, null);
+  }
+
+  /**
+   * {@code POST /v1/emails/{id}/resend}: sends an email again, as a new email with the same content,
+   * to the same people or to those in {@code to}. For email sent through the API or SMTP whose
+   * content is still stored; fails with {@code 409 cannot_resend} while it waits to be sent.
+   * {@code idempotencyKey} is sent as the {@code Idempotency-Key} header.
+   */
+  public JsonObject resend(String emailId, Map<String, ?> params, String idempotencyKey) {
+    return call("POST", "/v1/emails/" + id(emailId) + "/resend", params, idempotencyKey);
+  }
+
   /**
    * {@code POST /v1/emails/check}: looks for problems in an email without sending it, and opens its
    * links. Takes {@code from}, {@code subject}, {@code html} and {@code text}. At most 20 a minute.
