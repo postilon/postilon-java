@@ -27,7 +27,7 @@ import java.util.StringJoiner;
  */
 public final class Postilon {
   /** This library's version. */
-  public static final String VERSION = "1.1.0";
+  public static final String VERSION = "1.2.0";
   /** The API's address. */
   public static final String DEFAULT_BASE_URL = "https://api.postilon.com";
 

@@ -12,11 +12,11 @@ Maven:
 <dependency>
   <groupId>com.postilon</groupId>
   <artifactId>postilon</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.postilon:postilon:1.1.0")`.
+Gradle: `implementation("com.postilon:postilon:1.2.0")`.
 
 ## Send an email
 
@@ -156,7 +156,7 @@ Answer with a `2xx` within 8 seconds and do slow work afterwards. Events can arr
 | `segments()` | `create(params)`, `list()`, `get(segmentId)`, `preview(conditions)`, `update(segmentId, params)`, `delete(segmentId)`, `listContacts(segmentId, params)` |
 | `topics()` | `create(params)`, `list()`, `get(topicId)`, `update(topicId, params)`, `delete(topicId)` |
 | `forms()` | `create(params)`, `list()`, `get(formId)`, `update(formId, params)`, `delete(formId)`, `listSubmissions(formId, params)` |
-| `broadcasts()` | `create(params)`, `list(params)`, `get(broadcastId)`, `update(broadcastId, params)`, `delete(broadcastId)`, `send(broadcastId, params)`, `cancel(broadcastId)`, `chooseWinner(broadcastId, winner)`, `duplicate(broadcastId)`, `test(broadcastId, params)`, `listRecipients(broadcastId, params)` |
+| `broadcasts()` | `create(params)`, `list(params)`, `get(broadcastId)`, `update(broadcastId, params)`, `delete(broadcastId)`, `send(broadcastId, params)`, `cancel(broadcastId)`, `chooseWinner(broadcastId, winner)`, `duplicate(broadcastId)`, `test(broadcastId, params)`, `listRecipients(broadcastId, params)`, `exportRecipientsCsv(broadcastId)` |
 | `automations()` | `create(params)`, `list(params)`, `get(automationId)`, `update(automationId, params)`, `delete(automationId)`, `duplicate(automationId)`, `activate(automationId)`, `pause(automationId)`, `testStep(automationId, stepKey, params)`, `listRuns(automationId, params)`, `getRun(automationId, runId)`, `cancelRun(automationId, runId)`, `retryRun(automationId, runId)` |
 | `events()` | `send(params, idempotencyKey)`, `create(params)`, `list()`, `get(event)`, `update(event, params)`, `delete(event)` |
 | `analytics()` | `get(params)` |

@@ -86,4 +86,12 @@ public final class Broadcasts extends Resource {
   public JsonObject listRecipients(String broadcastId, Map<String, ?> params) {
     return fetch("/v1/broadcasts/" + id(broadcastId) + "/recipients", params);
   }
+
+  /**
+   * {@code GET /v1/broadcasts/{id}/recipients/export.csv}: every email of the broadcast as CSV text,
+   * with when it was delivered, first opened and first clicked.
+   */
+  public String exportRecipientsCsv(String broadcastId) {
+    return text(download("/v1/broadcasts/" + id(broadcastId) + "/recipients/export.csv", null));
+  }
 }

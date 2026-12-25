@@ -394,6 +394,8 @@ public final class Checks {
     equal("/v1/contacts/export.csv", last().path);
     equal(csv, client.suppressions().exportCsv());
     equal("/v1/suppressions/export.csv", last().path);
+    equal(csv, client.broadcasts().exportRecipientsCsv("bc_1"));
+    equal("/v1/broadcasts/bc_1/recipients/export.csv", last().path);
     equal(csv, client.domains().getZoneFile("dom_1"));
     equal("/v1/domains/dom_1/zone-file", last().path);
 
